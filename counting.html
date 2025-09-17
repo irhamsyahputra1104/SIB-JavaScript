@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Tugas 1 - JavaScript</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f9;
+      margin: 0;
+      padding: 20px;
+    }
+
+    h2 {
+      text-align: center;
+      color: #333;
+    }
+
+    .container {
+      max-width: 500px;
+      margin: 20px auto;
+      padding: 20px;
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+
+    label {
+      display: block;
+      margin: 10px 0 5px;
+      font-weight: bold;
+    }
+
+    select, input {
+      width: 100%;
+      padding: 8px;
+      margin-bottom: 15px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 14px;
+    }
+
+    button {
+      width: 100%;
+      padding: 10px;
+      background: #4CAF50;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #45a049;
+    }
+
+    #hasil {
+      margin-top: 15px;
+      font-size: 18px;
+      font-weight: bold;
+      color: #333;
+      text-align: center;
+      padding: 10px;
+      background: #e8f5e9;
+      border-radius: 8px;
+    }
+  </style>
+</head>
+<body>
+  <h2>Menghitung Luas Bangun Datar</h2>
+
+  <div class="container">
+    <!-- Dropdown pilihan bangun datar -->
+    <label>Pilih Bangun Datar:</label>
+    <select id="bangun" onchange="tampilkanInput()">
+      <option value="">-- Pilih --</option>
+      <option value="persegiPanjang">Persegi Panjang</option>
+      <option value="bujurSangkar">Bujur Sangkar</option>
+      <option value="segitiga">Segitiga</option>
+    </select>
+
+    <!-- Input dinamis -->
+    <div id="formInput"></div>
+
+    <!-- Hasil perhitungan -->
+    <div id="hasil"></div>
+  </div>
+
+  <script>
+    // Menampilkan input sesuai pilihan dropdown
+    function tampilkanInput() {
+      let pilihan = document.getElementById("bangun").value;
+      let form = document.getElementById("formInput");
+      let html = "";
+
+      if (pilihan === "persegiPanjang") {
+        html = `
+          <label>Panjang:</label>
+          <input type="number" id="panjang" placeholder="Masukkan panjang">
+          <label>Lebar:</label>
+          <input type="number" id="lebar" placeholder="Masukkan lebar">
+          <button onclick="hitung()">Hitung</button>
+        `;
+      } else if (pilihan === "bujurSangkar") {
+        html = `
+          <label>Sisi:</label>
+          <input type="number" id="sisi" placeholder="Masukkan sisi">
+          <button onclick="hitung()">Hitung</button>
+        `;
+      } else if (pilihan === "segitiga") {
+        html = `
+          <label>Alas:</label>
+          <input type="number" id="alas" placeholder="Masukkan alas">
+          <label>Tinggi:</label>
+          <input type="number" id="tinggi" placeholder="Masukkan tinggi">
+          <button onclick="hitung()">Hitung</button>
+        `;
+      }
+      form.innerHTML = html;
+      document.getElementById("hasil").innerText = "";
+    }
+
+    // Fungsi hitung luas berdasarkan pilihan
+    function hitung() {
+      let pilihan = document.getElementById("bangun").value;
+      let hasil = 0;
+
+      if (pilihan === "persegiPanjang") {
+        let panjang = document.getElementById("panjang").value;
+        let lebar = document.getElementById("lebar").value;
+        hasil = panjang * lebar;
+        document.getElementById("hasil").innerText =
+          `Luas Persegi Panjang = ${hasil}`;
+      } 
+      else if (pilihan === "bujurSangkar") {
+        let sisi = document.getElementById("sisi").value;
+        hasil = sisi * sisi;
+        document.getElementById("hasil").innerText =
+          `Luas Bujur Sangkar = ${hasil}`;
+      } 
+      else if (pilihan === "segitiga") {
+        let alas = document.getElementById("alas").value;
+        let tinggi = document.getElementById("tinggi").value;
+        hasil = 0.5 * alas * tinggi;
+        document.getElementById("hasil").innerText =
+          `Luas Segitiga = ${hasil}`;
+      }
+    }
+  </script>
+</body>
+</html>
