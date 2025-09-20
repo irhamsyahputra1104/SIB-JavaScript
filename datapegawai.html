@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Task 2 - Data Pegawai</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+    }
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: black;
+    }
+    table {
+      width: 70%;
+      margin: auto;
+      border-collapse: collapse;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      background: white;
+    }
+    thead {
+      background: rgb(69, 69, 248);
+      color: white;
+    }
+    thead th, tbody td, tfoot td {
+      border: 1px solid black;
+      padding: 10px;
+      text-align: center;
+    }
+    tfoot {
+      background: rgb(165, 162, 162);
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Data Pegawai</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Nama</th>
+        <th>Umur</th>
+        <th>Jabatan</th>
+        <th>Status</th>
+        <th>Gaji Pokok</th>
+        <th>Tunjangan Jabatan</th>
+        <th>BPJS</th>
+        <th>Tunjangan Keluarga</th>
+        <th>Total Gaji</th>
+      </tr>
+    </thead>
+    <tbody id="dataPegawai">
+    </tbody>
+    <tfoot>
+      <tr>
+        <td colspan="8">Total Gaji</td>
+        <td id="total"></td>
+      </tr>
+    </tfoot>
+  </table>
+
+  <script>
+    // Data pegawai
+    let pegawai = {
+      nama: "Dodi Prayodi",
+      umur: 25,
+      jabatan: "Manajer",
+      status: "Menikah"
+    };
+
+    // Hitung Gaji Pokok berdasarkan jabatan
+    let gajiPokok;
+    if (pegawai.jabatan === "Manajer") {
+      gajiPokok = 15000000;
+    } else if (pegawai.jabatan === "Asisten Manajer") {
+      gajiPokok = 10000000;
+    } else { // Staf
+      gajiPokok = 5000000;
+    }
+
+    // Tunjangan Jabatan 15% dari gapok
+    let tunjanganJabatan = 0.15 * gajiPokok;
+
+    // BPJS 10% dari gapok
+    let bpjs = 0.10 * gajiPokok;
+
+    // Tunjangan Keluarga (ternary): 20% dari gapok jika menikah
+    let tunjanganKeluarga = (pegawai.status === "Menikah") ? 0.20 * gajiPokok : 0;
+
+    // Total Gaji
+    let totalGaji = gajiPokok + tunjanganJabatan + bpjs + tunjanganKeluarga;
+
+    let tbody = document.getElementById("dataPegawai");
+    tbody.innerHTML = `
+      <tr>
+        <td>${pegawai.nama}</td>
+        <td>${pegawai.umur}</td>
+        <td>${pegawai.jabatan}</td>
+        <td>${pegawai.status}</td>
+        <td>Rp ${gajiPokok.toLocaleString()}</td>
+        <td>Rp ${tunjanganJabatan.toLocaleString()}</td>
+        <td>Rp ${bpjs.toLocaleString()}</td>
+        <td>Rp ${tunjanganKeluarga.toLocaleString()}</td>
+        <td>Rp ${totalGaji.toLocaleString()}</td>
+      </tr>
+    `;
+
+    // Total Gaji Footer
+    document.getElementById("total").textContent = "Rp " + totalGaji.toLocaleString();
+  </script>
+
+</body>
+</html>
