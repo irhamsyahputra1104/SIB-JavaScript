@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Sistem Manajemen Transportasi</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+      background: aliceblue;
+    }
+    h2 {
+      text-align: center;
+      margin-bottom: 30px;
+      color: #345271;
+    }
+    table {
+      width: 80%;
+      margin: auto;
+      border-collapse: collapse;
+      background: white;
+    }
+    thead {
+      background: #345271;
+      color: white;
+    }
+    th, td {
+      padding: 10px;
+      border: 2px solid lightslategray;
+      text-align: center;
+    }
+    tbody tr:nth-child(even) {
+      background: #f9f9f9;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Daftar Pelanggan Penyewa Kendaraan</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Nama</th>
+        <th>No. Telepon</th>
+        <th>Kendaraan Disewa</th>
+      </tr>
+    </thead>
+    <tbody id="daftarPelanggan"></tbody>
+  </table>
+
+  <script>
+    // Class Pelanggan
+    class Pelanggan {
+      constructor(nama, nomorTelepon, kendaraanDisewa) {
+        this.nama = nama;
+        this.nomorTelepon = nomorTelepon;
+        this.kendaraanDisewa = kendaraanDisewa;
+      }
+    }
+
+    // Array untuk menampung data pelanggan
+    let dataPelanggan = [];
+
+    // Transaksi penyewaan
+    function tambahPelanggan(nama, nomorTelepon, kendaraanDisewa) {
+      const pelanggan = new Pelanggan(nama, nomorTelepon, kendaraanDisewa);
+      dataPelanggan.push(pelanggan);
+    }
+
+    // Daftar pelanggan
+    function tampilkanPelanggan() {
+      let tbody = document.getElementById("daftarPelanggan");
+      tbody.innerHTML = "";
+
+      dataPelanggan.forEach(p => {
+        let row = `
+          <tr>
+            <td>${p.nama}</td>
+            <td>${p.nomorTelepon}</td>
+            <td>${p.kendaraanDisewa}</td>
+          </tr>
+        `;
+        tbody.innerHTML += row;
+      });
+    }
+
+    // Data pelanggan
+    tambahPelanggan("Darren Athaya", "08123456789", "Mobil Avanza");
+    tambahPelanggan("Revanza Elric", "08234567890", "Motor Nmax");
+    tambahPelanggan("Kenzo Alvaro", "08345678901", "Bus Pariwisata");
+
+    tampilkanPelanggan();
+  </script>
+
+</body>
+</html>
