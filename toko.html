@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manajemen Produk</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: aliceblue;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 40px auto;
+      padding: 20px;
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #333;
+    }
+
+    /* Input Group */
+    .form-row {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .form-row input {
+      flex: 1;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 14px;
+    }
+
+    .btn-add {
+      background: #28a745;
+      color: #fff;
+      border: none;
+      padding: 10px 15px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 14px;
+      transition: 0.3s;
+    }
+
+    .btn-add:hover {
+      background: #218838;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    th, td {
+      border: 2px solid #b8b6b6;
+      padding: 12px;
+      text-align: center;
+    }
+
+    th {
+      background: #2c3e50;
+      color: #fff;
+    }
+
+    td {
+      background: #fafafa;
+    }
+
+    .btn-delete {
+      background: #dc3545;
+      color: #fff;
+      border: none;
+      padding: 8px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 13px;
+      transition: 0.3s;
+    }
+
+    .btn-delete:hover {
+      background: #b02a37;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>📦 Manajemen Produk</h1>
+
+    <div class="form-row">
+      <input type="text" id="namaProduk" placeholder="Nama Produk">
+      <input type="number" id="hargaProduk" placeholder="Harga">
+      <input type="number" id="stokProduk" placeholder="Stok">
+      <button class="btn-add" id="btnTambah">Tambah Produk</button>
+    </div>
+
+    <!-- Tabel Produk -->
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Nama Produk</th>
+          <th>Harga</th>
+          <th>Stok</th>
+          <th>Kelola</th>
+        </tr>
+      </thead>
+      <tbody id="tabelProduk"></tbody>
+    </table>
+  </div>
+
+  <script>
+    // Data Produk Awal
+    let produkList = [
+      { id: 1, nama: "Laptop", harga: 7000000, stok: 5 },
+      { id: 2, nama: "Mouse", harga: 200000, stok: 10 },
+      { id: 3, nama: "Keyboard", harga: 350000, stok: 7 },
+      { id: 4, nama: "Monitor", harga: 1500000, stok: 4 },
+      { id: 5, nama: "Headset", harga: 500000, stok: 8 }
+    ];
+
+    // Tambah Produk (Spread Operator)
+    function tambahProduk(nama, harga, stok) {
+      let idBaru = produkList.length ? produkList[produkList.length - 1].id + 1 : 1;
+      let produkBaru = { id: idBaru, nama, harga, stok };
+      produkList = [...produkList, produkBaru];
+    }
+
+    // Hapus Produk (Rest Parameter)
+    function hapusProduk(...id) {
+      produkList = produkList.filter(produk => !id.includes(produk.id));
+    }
+
+    // Tampilkan Produk (Destructuring)
+    function tampilkanProduk() {
+      let tbody = document.getElementById("tabelProduk");
+      tbody.innerHTML = "";
+      produkList.forEach(({ id, nama, harga, stok }) => {
+        let row = `
+          <tr>
+            <td>${id}</td>
+            <td>${nama}</td>
+            <td>Rp ${harga.toLocaleString()}</td>
+            <td>${stok}</td>
+            <td><button class="btn-delete" onclick="hapus(${id})">Hapus</button></td>
+          </tr>
+        `;
+        tbody.innerHTML += row;
+      });
+    }
+
+    // Event Handler
+    const eventHandler = {
+      tambah: (nama, harga, stok) => tambahProduk(nama, harga, stok),
+      hapus: (id) => hapusProduk(id),
+      tampilkan: () => tampilkanProduk()
+    };
+
+    // Event Listener: Tambah Produk
+    document.getElementById("btnTambah").addEventListener("click", () => {
+      let nama = document.getElementById("namaProduk").value;
+      let harga = parseInt(document.getElementById("hargaProduk").value);
+      let stok = parseInt(document.getElementById("stokProduk").value);
+
+      if (nama && harga && stok) {
+        eventHandler.tambah(nama, harga, stok);
+        tampilkanProduk();
+        document.getElementById("namaProduk").value = "";
+        document.getElementById("hargaProduk").value = "";
+        document.getElementById("stokProduk").value = "";
+      } else {
+        alert("Isi semua field terlebih dahulu!");
+      }
+    });
+
+    // Fungsi hapus yang dipanggil tombol
+    function hapus(id) {
+      eventHandler.hapus(id);
+      tampilkanProduk();
+    }
+
+    // Tampilkan produk awal
+    document.addEventListener("DOMContentLoaded", tampilkanProduk);
+  </script>
+</body>
+</html>
